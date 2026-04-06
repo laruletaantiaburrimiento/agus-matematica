@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juegos Matemáticos Agus</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(180deg, #fffaf2 0%, #f8fbff 100%);
+    color: #213047;
+    text-align: center;
+    padding: 20px;
+  }
+  .app {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  h1 {
+    margin-bottom: 8px;
+    font-size: 2.1rem;
+  }
+  .subtitle {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+  }
+  .dogs-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .dog-badge {
+    background: #ffffff;
+    border: 2px solid #e6edf7;
+    border-radius: 18px;
+    padding: 12px 8px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+  }
+  .dog {
+    font-size: 2.4rem;
+    line-height: 1;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .dog-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .scoreboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .score-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 14px;
+    border: 2px solid #e8eef8;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  }
+  .score-title {
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+  .score-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: #ffffff;
+    padding: 20px;
+    border: 2px solid #e7edf6;
+    border-radius: 22px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::after {
+    content: "🐾";
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    font-size: 1.4rem;
+    opacity: 0.15;
+  }
+  .card h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1.35rem;
+  }
+  .helper {
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+    color: #4c5a70;
+  }
+  .dog-helper {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f6faff;
+    border: 1px solid #dfeaf8;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+  .question {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 16px 0;
+    min-height: 38px;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  button {
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: none;
+    background: #e9f2ff;
+    color: #22324a;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    box-shadow: 0 6px 14px rgba(51, 88, 146, 0.12);
+  }
+  button:hover { transform: translateY(-1px); }
+  input {
+    width: 110px;
+    max-width: 100%;
+    font-size: 1rem;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 2px solid #dce6f3;
+    margin: 6px;
+    text-align: center;
+  }
+  .result {
+    min-height: 28px;
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .number-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0 4px;
+    flex-wrap: wrap;
+  }
+  .number-box {
+    background: #fff7ea;
+    border: 2px solid #fde0a5;
+    border-radius: 14px;
+    padding: 10px 14px;
+    min-width: 95px;
+  }
+  .number-box strong {
+    display: block;
+    margin-bottom: 5px;
+  }
+  .footer-note {
+    margin-top: 20px;
+    font-size: 0.95rem;
+    color: #59687e;
+  }
+  @media (max-width: 640px) {
+    h1 { font-size: 1.8rem; }
+    .question { font-size: 1.3rem; }
+    input { width: 96px; }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <h1>🐶 Juegos Matemáticos de Agus</h1>
+    <p class="subtitle">Practica con perritos y desafíos de 4° básico.</p>
+
+    <div class="dogs-row">
+      <div class="dog-badge"><span class="dog">🐶</span><div class="dog-name">Pug</div></div>
+      <div class="dog-badge"><span class="dog">🐕</span><div class="dog-name">Beagle</div></div>
+      <div class="dog-badge"><span class="dog">🐕‍🦺</span><div class="dog-name">Golden Retriever</div></div>
+      <div class="dog-badge"><span class="dog">🐕</span><div class="dog-name">Salchicha</div></div>
+    </div></div>
+      <div class="dog-badge"><span class="dog">🐩</span><div class="dog-name">Poodle</div></div>
+      <div class="dog-badge"><span class="dog">🦮</span><div class="dog-name">Pastor</div></div>
+      <div class="dog-badge"><span class="dog">🐕‍🦺</span><div class="dog-name">Collie</div></div>
+    </div>
+
+    <div class="scoreboard">
+      <div class="score-card">
+        <div class="score-title">Puntaje total</div>
+        <div class="score-value" id="scoreTotal">0</div>
+      </div>
+      <div class="score-card">
+        <div class="score-title">Respuestas correctas</div>
+        <div class="score-value" id="scoreCorrect">0</div>
+      </div>
+      <div class="score-card">
+        <div class="score-title">Intentos</div>
+        <div class="score-value" id="scoreAttempts">0</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="dog-helper">🐶 El pug pregunta: ¿cuál número es mayor?</div>
+        <h2>1. Mayor o menor</h2>
+        <p class="helper">Usa los símbolos correctos.</p>
+        <div class="question" id="comp"></div>
+        <div class="btn-row">
+          <button onclick="responderComparacion('>')">Mayor &gt;</button>
+          <button onclick="responderComparacion('<')">Menor &lt;</button>
+        </div>
+        <p class="result" id="resComp"></p>
+      </div>
+
+      <div class="card">
+        <div class="dog-helper">🐕 El beagle ayuda a separar decenas y unidades.</div>
+        <h2>2. Descomposición</h2>
+        <p class="helper">Escribe cuántas decenas y unidades tiene el número.</p>
+        <div class="question" id="descomp"></div>
+        <div class="number-boxes">
+          <div class="number-box"><strong>Decenas</strong><input id="decenas" inputmode="numeric" /></div>
+          <div class="number-box"><strong>Unidades</strong><input id="unidades" inputmode="numeric" /></div>
+        </div>
+        <div class="btn-row">
+          <button onclick="verificarDescomp()">Revisar</button>
+        </div>
+        <p class="result" id="resDescomp"></p>
+      </div>
+
+      <div class="card">
+        <div class="dog-helper">🐕‍🦺 El golden retriever completa secuencias numéricas.</div>
+        <h2>3. Secuencias</h2>
+        <p class="helper">Puede ser ascendente o descendente.</p>
+        <div class="question" id="secuencia"></div>
+        <input id="respuestaSec" inputmode="numeric" placeholder="Tu respuesta" />
+        <div class="btn-row">
+          <button onclick="verificarSec()">Responder</button>
+        </div>
+        <p class="result" id="resSec"></p>
+      </div>
+
+      <div class="card">
+        <div class="dog-helper">🐕 El salchicha ubica números en la recta.</div>
+        <h2>4. Recta numérica</h2>
+        <p class="helper">Encuentra el número que falta entre dos valores.</p>
+        <div class="question" id="recta"></div>
+        <input id="respuestaRecta" inputmode="numeric" placeholder="Número" />
+        <div class="btn-row">
+          <button onclick="verificarRecta()">Responder</button>
+        </div>
+        <p class="result" id="resRecta"></p>
+      </div>
+    </div>
+
+    <p class="footer-note">Hecho para practicar valor posicional, comparación, secuencias y recta numérica.</p>
+  </div>
+
+<script>
+  let totalScore = 0;
+  let correctAnswers = 0;
+  let attempts = 0;
+
+  function updateScore(isCorrect) {
+    attempts++;
+    if (isCorrect) {
+      totalScore += 10;
+      correctAnswers++;
+    }
+    document.getElementById('scoreTotal').textContent = totalScore;
+    document.getElementById('scoreCorrect').textContent = correctAnswers;
+    document.getElementById('scoreAttempts').textContent = attempts;
+  }
+
+  function mensajeResultado(elementId, ok, goodText, badText) {
+    document.getElementById(elementId).textContent = ok ? goodText : badText;
+  }
+
+  // 1. Comparación
+  let n1, n2;
+  function nuevaComp() {
+    n1 = Math.floor(Math.random() * 90 + 10);
+    n2 = Math.floor(Math.random() * 90 + 10);
+    while (n1 === n2) n2 = Math.floor(Math.random() * 90 + 10);
+    document.getElementById('comp').innerHTML = `${n1} &nbsp; ? &nbsp; ${n2}`;
+    document.getElementById('resComp').textContent = '';
+  }
+  function responderComparacion(op) {
+    const correcto = (n1 > n2 && op === '>') || (n1 < n2 && op === '<');
+    updateScore(correcto);
+    mensajeResultado('resComp', correcto, '✅ Muy bien, perrito feliz.', '❌ Casi. Mira cuál número es más grande.');
+    setTimeout(nuevaComp, 1200);
+  }
+
+  // 2. Descomposición
+  let numero;
+  function nuevaDescomp() {
+    numero = Math.floor(Math.random() * 90 + 10);
+    document.getElementById('descomp').textContent = `Descompón el número ${numero}`;
+    document.getElementById('decenas').value = '';
+    document.getElementById('unidades').value = '';
+    document.getElementById('resDescomp').textContent = '';
+  }
+  function verificarDescomp() {
+    const d = parseInt(document.getElementById('decenas').value, 10);
+    const u = parseInt(document.getElementById('unidades').value, 10);
+    const decenasCorrectas = Math.floor(numero / 10);
+    const unidadesCorrectas = numero % 10;
+    const correcto = d === decenasCorrectas && u === unidadesCorrectas;
+    updateScore(correcto);
+    if (correcto) {
+      mensajeResultado('resDescomp', true, `✅ Correcto: ${numero} = ${decenasCorrectas * 10} + ${unidadesCorrectas}`, '');
+    } else {
+      mensajeResultado('resDescomp', false, '', `❌ Intenta otra vez. Pista: ${numero} tiene ${decenasCorrectas} decenas.`);
+    }
+    setTimeout(nuevaDescomp, 1500);
+  }
+
+  // 3. Secuencias
+  let inicio, paso, direccion, respuestaCorrectaSec;
+  function nuevaSec() {
+    paso = Math.random() < 0.5 ? 1 : 2;
+    direccion = Math.random() < 0.5 ? 'asc' : 'desc';
+    inicio = direccion === 'asc' ? Math.floor(Math.random() * 40 + 10) : Math.floor(Math.random() * 40 + 30);
+
+    const nA = inicio;
+    const nB = direccion === 'asc' ? inicio + paso : inicio - paso;
+    const nC = direccion === 'asc' ? nB + paso : nB - paso;
+    respuestaCorrectaSec = direccion === 'asc' ? nC + paso : nC - paso;
+
+    document.getElementById('secuencia').textContent = `${nA}, ${nB}, ${nC}, __`;
+    document.getElementById('respuestaSec').value = '';
+    document.getElementById('resSec').textContent = '';
+  }
+  function verificarSec() {
+    const r = parseInt(document.getElementById('respuestaSec').value, 10);
+    const correcto = r === respuestaCorrectaSec;
+    updateScore(correcto);
+    mensajeResultado('resSec', correcto, '✅ Excelente secuencia.', `❌ La respuesta correcta era ${respuestaCorrectaSec}.`);
+    setTimeout(nuevaSec, 1300);
+  }
+
+  // 4. Recta numérica
+  let baseRecta, pasoRecta, posOculta, valoresRecta;
+  function nuevaRecta() {
+    pasoRecta = 1; // siempre de 1 en 1 para claridad en 4° básico
+    baseRecta = Math.floor(Math.random() * 50 + 10);
+
+    // generamos 5 valores consecutivos
+    valoresRecta = [];
+    for (let i = 0; i < 5; i++) {
+      valoresRecta.push(baseRecta + i * pasoRecta);
+    }
+
+    // ocultamos uno del medio (posición 1,2 o 3)
+    posOculta = Math.floor(Math.random() * 3) + 1;
+    const respuesta = valoresRecta[posOculta];
+
+    // construimos la visual
+    let texto = '';
+    valoresRecta.forEach((v, i) => {
+      if (i === posOculta) {
+        texto += '__';
+      } else {
+        texto += v;
+      }
+      if (i < valoresRecta.length - 1) texto += ' — ';
+    });
+
+    document.getElementById('recta').textContent = texto + '   (avanza de 1 en 1)';
+    document.getElementById('respuestaRecta').value = '';
+    document.getElementById('resRecta').textContent = '';
+
+    // guardamos respuesta correcta
+    window.respuestaRectaCorrecta = respuesta;
+  }
+  function verificarRecta() {
+    const r = parseInt(document.getElementById('respuestaRecta').value, 10);
+    const correcto = r === window.respuestaRectaCorrecta;
+    updateScore(correcto);
+
+    if (correcto) {
+      mensajeResultado('resRecta', true, '✅ Muy bien ubicado en la recta.', '');
+    } else {
+      mensajeResultado('resRecta', false, '', `❌ Era ${window.respuestaRectaCorrecta}. Cuenta de 1 en 1.`);
+    }
+
+    setTimeout(nuevaRecta, 1500);
+  }
+
+  nuevaComp();
+  nuevaDescomp();
+  nuevaSec();
+  nuevaRecta();
+</script>
+</body>
+</html>
